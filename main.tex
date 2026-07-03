@@ -71,7 +71,9 @@ For example, CaloINN [cite] was evaluated using the CaloChallenge datasets \text
 of 368 and 533 dimensions respectively. 
 In comparison, datasets \textit{2} and \textit{3} contain considerably more granular showers of 6480 and 40500 voxels, which is where the model performance hits 
 a limit [cite].
-Second, normalizing flows suffer from an architectural limitation due to their bijective nature, which preserves the topological structure of 
+Since modelling complexity increases with granularity, whether these models are useful in actual calorimeter simulations remains 
+Second, normalizing flows suffer from an architectural limitation due to their bijective nature, which preserves the topological structure of the support of the base distribution. 
+
 
 
 \section{Method}
