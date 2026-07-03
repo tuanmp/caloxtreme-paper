@@ -1,0 +1,100 @@
+%%%%%%%%%%%%%%%%%%%%%%% file template.tex %%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% This is a template file for Web of Conferences Journal
+%
+% Copy it to a new file with a new name and use it as the basis
+% for your article
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%% EDP Science %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{webofc}
+% option "twocolumn" for typesetting an article in two columns format (default one column)
+% \documentclass[twocolumn]{webofc}
+
+\usepackage[varg]{txfonts}   % Web of Conferences font
+\usepackage{hyperref}
+\usepackage{url}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\hypersetup{colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Put here some packages required or/and some personnal commands
+%
+%
+\begin{document}
+%
+\title{Insert your title here}
+%
+% subtitle is optionnal
+%
+%%%\subtitle{Do you have a subtitle?\\ If so, write it here}
+
+
+\author{\firstname{Minh-Tuan} \lastname{Pham}\inst{1}\fnsep\thanks{\email{tuan.pham@ijclab.in2p3.fr}} \and
+        \firstname{Corentin} \lastname{Allaire}\inst{1}\fnsep\thanks{\email{allaire@ijclab.in2p3.fr}} \and
+        \firstname{David} \lastname{Rousseau}\inst{1}\fnsep\thanks{\email{rousseau@ijclab.in2p3.fr}}
+        % etc.
+}
+
+\institute{Irène-Joliot Curie Lab
+% \and
+%            the second here 
+% \and
+%            Last address
+}
+
+\abstract{Insert your english abstract here. It should not normally exceed 200 words.
+}
+%
+\maketitle
+%
+
+\section{Introduction}
+\label{sect:intro}
+Modern High-Energy Physics (HEP) hinges on the ability to simulate complex physical phenomena, from 
+particle generation in a quark-gluon plasma during a proton collision, to interactions of the resulting high-energy particles with detector materials. 
+The quest for large data necessitates increasing resource consumption for detailed physics simulation. 
+This is unsustainable. Point to ATLAS and CMS computing models. 
+Therefore, neural generative network as surrogate for classical simulation.
+
+[Must narrow down to calorimeter simulation here]
+
+There are three popular approaches to neural density modeling extensively investigated in HEP: Generative Adversarial Networks (GAN), Variational Autoencoders (VAEs), Normalizing Flows (NFs), 
+and Diffusion Models [citations]. 
+These families of models represent a spectrum of trade-off between generation quality and speed: GANs are typically fast but produce 
+lower-quality data, while diffusion models are slow but more accurate. 
+Normalizing flows provide a good compromise [cite], demonstrating impressive precision while being orders of magnitude faster than diffusion models. 
+
+Nevertheless, there exist several gaps in most studies of these models that cast shadow on their applicability in practice. 
+First, their performance is demonstrated using simplified and relatively small datasets. 
+For example, CaloINN [cite] was evaluated using the CaloChallenge datasets \textit{1-photons} and \textit{1-pions}, each containing $\approx 121000$ voxelized showers 
+of 368 and 533 dimensions respectively. 
+In comparison, datasets \textit{2} and \textit{3} contain considerably more granular showers of 6480 and 40500 voxels, which is where the model performance hits 
+a limit [cite].
+Second, normalizing flows suffer from an architectural limitation due to their bijective nature, which preserves the topological structure of 
+
+
+\section{Method}
+\label{sect:method}
+
+
+We examined three methods to improve the sampling quality of normalizing flows, all based on neural 
+estimation of a rejection probability. 
+
+\subsection{Rejection sampling}
+\label{subsect:rejection-sampling}
+
+
+
+\subsection{Metropolis-Hasting sampling}
+\label{subsect:metropolis-hasting}
+
+
+\subsection{Resample Base Flows}
+
+
+\section{Results}
+\label{sect:result}
+
+
+\end{document}
