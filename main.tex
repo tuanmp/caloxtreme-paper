@@ -14,6 +14,9 @@
 \usepackage[varg]{txfonts}   % Web of Conferences font
 \usepackage{hyperref}
 \usepackage{url}
+\usepackage{lineno}
+% \usepackage{biblatex}
+% \addbibresource{reference.bib}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \hypersetup{colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -36,7 +39,7 @@
         % etc.
 }
 
-\institute{Irène-Joliot Curie Lab
+\institute{ Laboratoire de Physique des 2 Infinis Irène-Joliot Curie, Université Paris-Saclay
 % \and
 %            the second here 
 % \and
@@ -48,6 +51,8 @@
 %
 \maketitle
 %
+
+\linenumbers
 
 \section{Introduction}
 \label{sect:intro}
@@ -67,36 +72,140 @@ Normalizing flows provide a good compromise [cite], demonstrating impressive pre
 
 Nevertheless, there exist several gaps in most studies of these models that cast shadow on their applicability in practice. 
 First, their performance is demonstrated using simplified and relatively small datasets. 
-For example, CaloINN [cite] was evaluated using the CaloChallenge datasets \textit{1-photons} and \textit{1-pions}, each containing $\approx 121000$ voxelized showers 
+For example, CaloINN \cite{Ernst_2025} was evaluated using the CaloChallenge datasets \textit{1-photons} and \textit{1-pions}, each containing $\approx 121000$ voxelized showers 
 of 368 and 533 dimensions respectively. 
 In comparison, datasets \textit{2} and \textit{3} contain considerably more granular showers of 6480 and 40500 voxels, which is where the model performance hits 
 a limit [cite].
 Since modelling complexity increases with granularity, whether these models are useful in actual calorimeter simulations remains 
-Second, normalizing flows suffer from an architectural limitation due to their bijective nature, which preserves the topological structure of the support of the base distribution. 
+Second, normalizing flows contain an inherent architectural limitation due to their bijective nature, which preserves the topological structure of the support of the base distribution \cite{pmlr-v151-stimper22a}. 
+This poses a challenge to modelling phase spaces with sharp boundaries introduced by kinematic cuts often encountered in HEP \cite{Nachman_2023}.
+In the context of calorimeter simulation, the topological mismatch could result from some upper or lower threshold in cell energy deposit, thereby 
+creating sharp edges in some region of the phase-space. 
+The large dimensionality of the phase-space--hundreds or thousands of dimensions--makes diagnosing these issues virtually impossible 
 
-
+In this paper, we examine two strategies to improve the precision of calorimeter shower modeling with generative networks. 
+We investigate Acceptance-Rejection (AR) and Independent Metropolis-Hasting (IMH) sampling as complementary refinement
+to the generated distribution, using a binary classifier as a density ratio estimator. 
+In a second strategy, we augment the base distribution with learned acceptance-rejection sampling, whose rejection probability can be jointly trained 
+with the normalizing flow \cite{pmlr-v151-stimper22a,pmlr-v89-bauer19a}. 
 
 \section{Method}
 \label{sect:method}
 
+Both strategies rely on the estimator of density ratio between two different distributions $p$ and $q$, 
+assumed to be the target and generated distributions respectively. 
+We follow the well-established approach of probabilistic classification, 
+in which a binary classifier $c_{\phi}\,:\, \mathcal{X} \rightarrow [0,1]$
+is optimized using samples drawn from the corresponding distributions $\mathcal{S}_{p}=\{(x_i, 1) \,\vert \, x_i\sim p\}_{i=1}^{n_p}$ 
+and $\mathcal{S}_{q}=\{(x_j, 0)\,\vert\, x_j\sim q\}_{j=1}^{n_q}$ on binary cross-entropy (BCE) loss.
+Assuming $n_p = n_q$ and the optimized classifier is Bayes optimal, the density ration can be estimated using Bayes' rule \cite{Sugiyama_Suzuki_Kanamori_2012,pmlr-v9-gutmann10a,pmlr-v161-choi21a}
+\begin{equation}
+\label{eq:1}
+\frac{c_{\phi}(x)}{1-c_{\phi}(x)} = \frac{P_{Y\vert X}(Y=1\vert X=x)}{P_{Y\vert X}(Y=0\vert X=x)} 
+= \frac{P_{X\vert Y} (X=x\vert Y=1) P_Y(Y=1)} {P_{X\vert Y} (X=x\vert Y=0) P_Y(Y=0)}  = \frac{p(x)}{q(x)},
+\end{equation}
+where the priors $P_Y(Y=y)$ cancel thanks to the equal sample size.
 
-We examined three methods to improve the sampling quality of normalizing flows, all based on neural 
-estimation of a rejection probability. 
+In practice, neural density esimators trained on finite data are rarely Bayes optimal, i.e. their predicted score does not 
+equal the posterior probability $P_{Y\vert X}$. 
+[Continue with calibration]
 
-\subsection{Rejection sampling}
+
+\subsection{Acceptance-Rejection sampling}
 \label{subsect:rejection-sampling}
 
+Acceptance-Rejection (AR) sampling is a common method used to approximate an unknown target distribution $p$ with 
+a proposal distribution $q$, given the ability to estimate the density ratio between them. 
+In particular, we assume that the ratio is bounded by some constant $Z > 0$, such that $p(x) / q(x) \le Z \, \forall x $.
+This condition means that the support of $q$ must contain that of $p$. 
+The sampling proceeds by 
+\begin{enumerate}
+        \item Generate $x\sim q$, $u\sim U[0,1]$
+        \item Accept $x$ if $u\le a(x) = \frac{p(x)}{Z q(x)}$; otherwise repeat step 1.
+\end{enumerate}
+The decision function $a(x)$ is approximated using a calibrated classifier as discussed above:
+\begin{equation}\label{eq:2}
+        a(x) \approx \frac{c_{\phi}(x)}{Z(1-c_{\phi}(x))}
+\end{equation}
 
+It is easy to show (Apendix) that the overall acceptance probability is 
+\begin{equation}
+        \label{eq:2.1}
+        P(U<a(X))=\frac{1}{Z}
+\end{equation}
+and the posterior 
+\begin{equation}
+        \label{eq:2.2}
+        P(X=x|U<a(X)) = p(x)
+\end{equation}
+As such, the constant $Z$ determines the sampling efficiency, evidenced by the mean number of steps needed to reach a first acceptance $\mathbb{E}[n]= Z$.
+The optimal value of $Z$ is thus $\sup_x \frac{p(x)}{q(x)}$.
+However, if $q$ is underrepresented in certain regions of the phase-space, $Z$ grows so large that sampling becomes prohibitively inefficient. 
+Given that $a$ is approximated from the classification score $c_{\phi}(x)$, one could set strike a balance between efficiency and precision by 
+setting a maximum score threshold $c_{\max}$ and letting $Z=\frac{c_{\max}}{1-c_{\max}}$.
 
-\subsection{Metropolis-Hasting sampling}
+\subsection{Independent Metropolis-Hasting sampling}
 \label{subsect:metropolis-hasting}
+Independent Metropolis-Hasting (IMH) replaces the use of an arbitrary normalization score by repeatedly sampling from the proposal distribution $q$ 
+over a fixed number of steps, in particular:
+\begin{enumerate}
+        \item At step 0, sample $x_0\sim q$
+        \item At step $i$, sample $x'_i \sim q$, $u\sim U[0,1]$
+        \item If $u\le \min\{ 1, \frac{a(x'_{i})}{a(x_{i-1})} \}$ set $x_i\leftarrow x_i'$, else $x_i\leftarrow x_{i-1}$. Repeat until the desired number of steps is 
+        reached.
+\end{enumerate}
+Because the factor $Z$ cancels out, it can be ignored in the computation. 
 
 
 \subsection{Resample Base Flows}
+\label{subsect:rbf}
+Instead of sampling from the generated phase-space, Resample Base Flows (RBF) refines a NF by modifying the 
+usual Gaussian base distribution using a learned acceptance-rejection sampling approach. 
+The method was proposed by \cite{pmlr-v151-stimper22a} and demonstrated on simple toys, four UCI tabular datasets, the CIFAR-10
+dataset, and Boltzmann distributions. 
+At its core, the idea is to resample the base distribution with a learned acceptance function $a$ trained alongside the flow, instead of 
+a classifier trained separately on reference and generated data. 
+The RBF acceptance function guides the base sampling toward the preimage of the most likely region of the physical phase-space, while 
+in AR and IMH, it guides the physical sampling toward a region of the phase-space more likely to be reference than generated.
 
+Given a base distribution $\pi(z)$, typically a Gaussian, truncation parameter $T\le 1$, and an acceptance function, analogous to \ref{subsect:rejection-sampling}, 
+we sample the base as follows
+\begin{enumerate}
+        \item Generate $z\sim \pi$, $u\sim U[0,1]$
+        \item If $u<a(z)$, accept $z$. Otherwise, repeat step 1 until $T$ steps are reached. If so, accept the $T^{\text{th}}$ sample.
+\end{enumerate}
+If $T=\infty$, the sampling takes place until the first acceptance. The resulting distribution is given by
+\begin{equation}
+        \label{eq:3}
+        p'(z) = Z \pi(z) a(z), \quad Z^{-1} = \int \pi(z) a(z)dz
+\end{equation}
+In practice, however, to facilitate training and avoid high computational cost, $T$ is set to a large finite number.
+This setting modifies the posterior to
+\begin{equation}
+        \label{eq:4}
+        p'_T(z) = (1-\alpha_T)Z a(z)\pi(z) + \alpha_T\pi(z),
+\end{equation}
+where $\alpha_T = \left(1-\frac{1}{Z}\right)^{T-1}$. Evidently, $\lim_{T\to\infty} p'_T = p'$. The intractable integral in \ref{eq:3} can be estimated
+by Monte-Carlo:
+\begin{equation}
+        \label{eq:5}
+        Z^{-1} = \frac{1}{M}\sum _ {i=1}^{M} a(z_i)
+\end{equation}
+Alternatively, in conditional generation, such as simulation of calorimeter shower given the particle's incident 
+$4-$momentum, $Z$ must also be dependent on the condition $c$. 
+If $c$ is continuous, even Monte-Carlo is intractable since $Z$ is evaluated for all possible condition. 
+In that case, we can explicitly approximate $Z(c)$ as a prediction alongside $a(z,c)$, subjected to the constraint $0< Z^{-1}(c) \le 1$ 
 
 \section{Results}
 \label{sect:result}
 
+
+\bibliography{reference}
+
+
+\newpage
+
+\appendix{Calibration of binary classifiers}
+\label{subsect:calibration}
 
 \end{document}

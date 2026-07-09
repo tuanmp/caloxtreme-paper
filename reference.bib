@@ -1,0 +1,98 @@
+
+
+@InProceedings{pmlr-v151-stimper22a,
+  title = 	 { Resampling Base Distributions of Normalizing Flows },
+  author =       {Stimper, Vincent and Scholkopf, Bernhard and Miguel Hernandez-Lobato, Jose},
+  booktitle = 	 {Proceedings of The 25th International Conference on Artificial Intelligence and Statistics},
+  pages = 	 {4915--4936},
+  year = 	 {2022},
+  editor = 	 {Camps-Valls, Gustau and Ruiz, Francisco J. R. and Valera, Isabel},
+  volume = 	 {151},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {28--30 Mar},
+  publisher =    {PMLR},
+  pdf = 	 {https://proceedings.mlr.press/v151/stimper22a/stimper22a.pdf},
+  url = 	 {https://proceedings.mlr.press/v151/stimper22a.html},
+  abstract = 	 { Normalizing flows are a popular class of models for approximating probability distributions. However, their invertible nature limits their ability to model target distributions whose support have a complex topological structure, such as Boltzmann distributions. Several procedures have been proposed to solve this problem but many of them sacrifice invertibility and, thereby, tractability of the log-likelihood as well as other desirable properties. To address these limitations, we introduce a base distribution for normalizing flows based on learned rejection sampling, allowing the resulting normalizing flow to model complicated distributions without giving up bijectivity. Furthermore, we develop suitable learning algorithms using both maximizing the log-likelihood and the optimization of the Kullback-Leibler divergence, and apply them to various sample problems, i.e. approximating 2D densities, density estimation of tabular data, image generation, and modeling Boltzmann distributions. In these experiments our method is competitive with or outperforms the baselines. }
+}
+
+@article{Nachman_2023,
+   title={Elsa: enhanced latent spaces for improved collider simulations},
+   volume={83},
+   ISSN={1434-6052},
+   url={http://dx.doi.org/10.1140/epjc/s10052-023-11989-8},
+   DOI={10.1140/epjc/s10052-023-11989-8},
+   number={9},
+   journal={The European Physical Journal C},
+   publisher={Springer Science and Business Media LLC},
+   author={Nachman, Benjamin and Winterhalder, Ramon},
+   year={2023},
+   month=Sept }
+
+
+@article{Ernst_2025,
+   title={Normalizing flows for high-dimensional detector simulations},
+   volume={18},
+   ISSN={2542-4653},
+   url={http://dx.doi.org/10.21468/SciPostPhys.18.3.081},
+   DOI={10.21468/scipostphys.18.3.081},
+   number={3},
+   journal={SciPost Physics},
+   publisher={Stichting SciPost},
+   author={Ernst, Florian and Favaro, Luigi and Krause, Claudius and Plehn, Tilman and Shih, David},
+   year={2025},
+   month=Mar }
+
+
+@InProceedings{pmlr-v89-bauer19a,
+  title = 	 {Resampled Priors for Variational Autoencoders},
+  author =       {Bauer, Matthias and Mnih, Andriy},
+  booktitle = 	 {Proceedings of the Twenty-Second International Conference on Artificial Intelligence and Statistics},
+  pages = 	 {66--75},
+  year = 	 {2019},
+  editor = 	 {Chaudhuri, Kamalika and Sugiyama, Masashi},
+  volume = 	 {89},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {16--18 Apr},
+  publisher =    {PMLR},
+  pdf = 	 {http://proceedings.mlr.press/v89/bauer19a/bauer19a.pdf},
+  url = 	 {https://proceedings.mlr.press/v89/bauer19a.html},
+  abstract = 	 {We propose Learned Accept/Reject Sampling (LARS), a method for constructing richer priors using rejection sampling with a learned acceptance function. This work is motivated by recent analyses of the VAE objective, which pointed out that commonly used simple priors can lead to underfitting. As the distribution induced by LARS involves an intractable normalizing constant, we show how to estimate it and its gradients efficiently. We demonstrate that LARS priors improve VAE performance on several standard datasets both when they are learned jointly with the rest of the model and when they are fitted to a pretrained model. Finally, we show that LARS can be combined with existing methods for defining flexible priors for an additional boost in performance.}
+}
+
+
+@book{Sugiyama_Suzuki_Kanamori_2012, place={Cambridge}, title={Density Ratio Estimation in Machine Learning}, publisher={Cambridge University Press}, author={Sugiyama, Masashi and Suzuki, Taiji and Kanamori, Takafumi}, year={2012}} 
+
+
+@InProceedings{pmlr-v9-gutmann10a,
+  title = 	 {Noise-contrastive estimation: A new estimation principle for unnormalized statistical models},
+  author = 	 {Gutmann, Michael and Hyvärinen, Aapo},
+  booktitle = 	 {Proceedings of the Thirteenth International Conference on Artificial Intelligence and Statistics},
+  pages = 	 {297--304},
+  year = 	 {2010},
+  editor = 	 {Teh, Yee Whye and Titterington, Mike},
+  volume = 	 {9},
+  series = 	 {Proceedings of Machine Learning Research},
+  address = 	 {Chia Laguna Resort, Sardinia, Italy},
+  month = 	 {13--15 May},
+  publisher =    {PMLR},
+  pdf = 	 {http://proceedings.mlr.press/v9/gutmann10a/gutmann10a.pdf},
+  url = 	 {https://proceedings.mlr.press/v9/gutmann10a.html},
+  abstract = 	 {We present a new estimation principle for parameterized statistical models. The idea is to perform nonlinear logistic regression to discriminate between the observed data and some artificially generated noise, using the model log-density function in the regression nonlinearity.  We show that this leads to a consistent (convergent) estimator of the parameters, and analyze the asymptotic variance.  In particular, the method is shown to directly work for unnormalized models, i.e. models where the density function does not integrate to one. The normalization constant can be estimated just like any other parameter. For a tractable ICA model, we compare the method with other estimation methods that can be used to learn unnormalized models, including score matching, contrastive divergence, and maximum-likelihood where the normalization constant is estimated with importance sampling. Simulations show that noise-contrastive estimation offers the best trade-off between computational and statistical efficiency. The method is then applied to the modeling of natural images: We show that the method can successfully estimate a large-scale two-layer model and a Markov random field.}
+}
+
+@InProceedings{pmlr-v161-choi21a,
+  title = 	 {Featurized density ratio estimation},
+  author =       {Choi, Kristy and Liao, Madeline and Ermon, Stefano},
+  booktitle = 	 {Proceedings of the Thirty-Seventh Conference on Uncertainty in Artificial Intelligence},
+  pages = 	 {172--182},
+  year = 	 {2021},
+  editor = 	 {de Campos, Cassio and Maathuis, Marloes H.},
+  volume = 	 {161},
+  series = 	 {Proceedings of Machine Learning Research},
+  month = 	 {27--30 Jul},
+  publisher =    {PMLR},
+  pdf = 	 {https://proceedings.mlr.press/v161/choi21a/choi21a.pdf},
+  url = 	 {https://proceedings.mlr.press/v161/choi21a.html},
+  abstract = 	 {Density ratio estimation serves as an important technique in the unsupervised machine learning toolbox. However, such ratios are difficult to estimate for complex, high-dimensional data, particularly when the densities of interest are sufficiently different. In our work, we propose to leverage an invertible generative model to map the two distributions into a common feature space prior to estimation. This featurization brings the densities closer together in latent space, sidestepping pathological scenarios where the learned density ratios in input space can be arbitrarily inaccurate. At the same time, the invertibility of our feature map guarantees that the ratios computed in feature space are equivalent to those in input space. Empirically, we demonstrate the efficacy of our approach in a variety of downstream tasks that require access to accurate density ratios such as mutual information estimation, targeted sampling in deep generative models, and classification with data augmentation.}
+}
